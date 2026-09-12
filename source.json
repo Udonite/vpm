@@ -6,7 +6,7 @@
         "name": "Udonite",
         "url": "https://github.com/Udonite"
     },
-    "description": "Udonite and other packages for VRChat worlds.",
+    "description": "VRChat world scripting that feels like normal Unity C#.",
     "infoLink": {
         "url": "https://github.com/Udonite/Udonite",
         "text": "Udonite: docs, issues and support"
