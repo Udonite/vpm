@@ -12,7 +12,6 @@
         "text": "Udonite: docs, issues and support"
     },
     "githubRepos": [
-        "Udonite/Udonite",
-        "Udonite/packages"
+        "Udonite/Udonite"
     ]
 }
