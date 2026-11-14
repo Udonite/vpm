@@ -45,14 +45,18 @@ jobs:
           key: ${{ runner.os }}-${{ hashFiles('**/global.json', '**/*.csproj') }}
 
       # VRChat's package-list-action targets net6.0, which the GitHub runners no
-      # longer ship. Roll the app forward onto the newest runtime present instead
-      # of installing an end-of-life one.
+      # longer ship. Install .NET 8 and roll the app forward to the nearest major
+      # only: rolling onto the newest runtime, previews included, crashed Nuke's
+      # startup check in November 2026.
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
       - name: Build Package Version Listing
         run: ${{ env.pathToCi }}/build.cmd BuildMultiPackageListing --root ${{ env.pathToCi }} --list-publish-directory $GITHUB_WORKSPACE/${{ env.listPublishDirectory }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          DOTNET_ROLL_FORWARD: LatestMajor
-          DOTNET_ROLL_FORWARD_TO_PRERELEASE: 1
+          DOTNET_ROLL_FORWARD: Major
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
