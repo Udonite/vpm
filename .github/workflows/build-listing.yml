@@ -2,8 +2,6 @@ name: Build Repo Listing
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "17 * * * *"
   push:
     branches: main
 
